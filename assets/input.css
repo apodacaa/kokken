@@ -387,3 +387,8 @@ html[data-theme="arcade"] .cook-title { color: var(--color-neon-yellow); }
 li[data-ing][role="checkbox"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 li[data-ing][role="checkbox"]:focus-visible { outline: 1px solid var(--color-ladybug); outline-offset: 2px; }
 li[data-ing].ingredient-done { text-decoration: line-through; opacity: 0.45; }
+.uncheck-all { font-size: 0.8rem; color: var(--color-gray-400); background: none; border: 0; padding: 0.25rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.uncheck-all:hover { color: var(--color-ladybug); }
+.uncheck-all[hidden] { display: none; }
+.cook-card .uncheck-all { margin: -0.5rem 0 0.75rem; }
+html[data-theme="arcade"] .uncheck-all { font-family: var(--font-pixel); font-size: 0.5rem; text-transform: uppercase; text-shadow: none; }
