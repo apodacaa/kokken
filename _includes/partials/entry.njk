@@ -9,7 +9,10 @@
   {% set groups = ingredients | ingredientGroups %}
   {% if groups | length %}
   <div id="ingredients">
-    <h2 class="text-lg font-semibold text-white mb-4">Ingredients</h2>
+    <div class="flex items-baseline justify-between gap-3 mb-4">
+      <h2 class="text-lg font-semibold text-white">Ingredients</h2>
+      <button type="button" class="uncheck-all" data-uncheck hidden>Uncheck all</button>
+    </div>
     {% for g in groups %}
       {% if g.section %}
         <p class="text-sm font-semibold text-gray-400 mt-4 mb-2 uppercase tracking-wide">{{ g.section }}</p>
@@ -143,6 +146,7 @@
     <div class="cook-body">
       <section class="cook-card">
         <h2 class="cook-title">{{ title }}</h2>
+        <button type="button" class="uncheck-all" data-uncheck hidden>Uncheck all</button>
         {% for g in groups %}
           {% if g.section %}<p class="cook-section">{{ g.section }}</p>{% endif %}
           <ul class="cook-ings">
@@ -172,7 +176,8 @@
    mode; both copies of an item ([data-ing] index) toggle together.
    Progressive enhancement: without JavaScript the list is plain. Checks last
    for the browser session (sessionStorage, keyed by page) so a reload
-   mid-prep keeps them; they are never saved beyond that.
+   mid-prep keeps them; they are never saved beyond that. "Uncheck all"
+   (in the list heading and on cook mode's gather card) clears them.
    Styles: .ingredient-done in assets/input.css. #}
 <script>
   (function () {
@@ -192,8 +197,21 @@
       var at = done.indexOf(i);
       if (at > -1) done.splice(at, 1); else done.push(i);
       set(i, at < 0);
-      try { sessionStorage.setItem(key, JSON.stringify(done)); } catch (_) {}
+      save();
     }
+    function save() {
+      try { sessionStorage.setItem(key, JSON.stringify(done)); } catch (_) {}
+      unchecks.forEach(function (b) { b.hidden = !done.length; });
+    }
+    // "Uncheck all" buttons show only while something is checked.
+    var unchecks = document.querySelectorAll('[data-uncheck]');
+    unchecks.forEach(function (b) {
+      b.addEventListener('click', function () {
+        done.forEach(function (i) { set(i, false); });
+        done = [];
+        save();
+      });
+    });
     items.forEach(function (li) {
       li.setAttribute('role', 'checkbox');
       li.setAttribute('tabindex', '0');
@@ -204,6 +222,7 @@
       });
     });
     done.forEach(function (i) { set(i, true); });
+    save();
   })();
 </script>
 
