@@ -22,12 +22,14 @@ ingredients:
       - 1/2 tsp (2.5 ml) ground cumin
       - 1/8 tsp (0.5 ml) ground cloves
       - 2 lime wedges
+      - Salt, to taste
   - section: Toppings
     items:
       - 1 pineapple
       - 1 onion
       - 1/2 cup (15 g) chopped cilantro
       - Lime wedges
+      - Oil, for brushing the pineapple
 steps:
   - Toast chiles until fragrant in Dutch oven.
   - Add rest of sauce ingredients except pork and lime.
@@ -39,6 +41,6 @@ steps:
   - Discard all but 1/2 cup (120 ml) sauce. Add lime wedges and salt to taste.
   - Salt pork, brush with 1/4 cup (60 ml) sauce, and sear on both sides.
   - Cut up pork, toss with remaining 1/4 cup (60 ml) sauce.
-  - Serve with lime, onions, cilantro, and grilled pineapple.
   - (Optional) Cut pineapple in rounds. Brush with salt and oil and grill.
+  - Serve with lime, onions, cilantro, and grilled pineapple.
 ---

@@ -9,7 +9,7 @@ ingredients:
   - 1/2 oz (1.5 cl) simple syrup
   - Soda water to top
 steps:
-  - Shake first three with ice and strain into a glass with ice.
+  - Shake gin, lemon juice, and simple syrup with ice and strain into a glass with ice.
   - Top with soda water.
   - Garnish with lemon slice.
 ---
