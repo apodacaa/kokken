@@ -20,13 +20,13 @@ const SKIP = new Set(`
   quartered trimmed toasted divided packed softened melted cold warm hot
   room temperature finely coarsely roughly thinly thick thin good quality
   kosher virgin optional more taste serving garnish needed such like
-  store bought homemade boneless skinless
+  store bought homemade boneless skinless heavy cultured unsalted salted
 `.split(/\s+/).filter(Boolean));
 
 // Heads that name many different ingredients; never enough on their own.
 const GENERIC = new Set(['oil', 'juice', 'sauce', 'powder', 'leaf', 'leav',
   'seed', 'stock', 'broth', 'vinegar', 'paste', 'zest', 'water', 'flake',
-  'syrup', 'wine', 'cheese', 'pepper', 'sugar']);
+  'syrup', 'wine', 'cheese', 'pepper', 'sugar'].map(stem));
 
 function stem(w) {
   w = w.toLowerCase();
@@ -62,12 +62,22 @@ function everythingBut(text, flat) {
   return excluded.size ? flat.filter(ing => !excluded.has(ing)) : null;
 }
 
+// "8 cloves garlic" and "garlic cloves" are garlic, not the spice cloves.
+function garlicOnly(text) {
+  return text.replace(/\bcloves?(?: of)? garlic\b|\bgarlic cloves?\b/gi, 'garlic');
+}
+
 function nameTokens(item) {
-  const name = String(item).replace(/\([^)]*\)/g, ' ').split(',')[0];
-  const toks = (name.toLowerCase().match(/[a-zà-ÿ]+/g) || [])
-    .filter(w => w.length > 1 && !SKIP.has(w))
-    .map(stem);
-  return [...new Set(toks)];
+  const name = garlicOnly(String(item)).replace(/\([^)]*\)/g, ' ');
+  // The name is normally before the first comma, but "boneless, skinless
+  // chicken thighs" has only descriptors there: use the first part with a name.
+  for (const part of name.split(',')) {
+    const toks = (part.toLowerCase().match(/[a-zà-ÿ]+/g) || [])
+      .filter(w => w.length > 1 && !SKIP.has(w))
+      .map(stem);
+    if (toks.length) return [...new Set(toks)];
+  }
+  return [];
 }
 
 /** [{ section, items: [{ i, text }] }] with a running index across sections. */
@@ -129,8 +139,7 @@ function cookSteps(steps, ingredients) {
     toks(a).length > 0 && toks(a).slice().sort().join() === toks(b).slice().sort().join();
   const waiting = new Map();
   const out = steps.map((text, n) => {
-    const inStep = new Set(words(withoutExclusions(String(text))));
-    const seen = new Set();
+    const inStep = new Set(words(garlicOnly(withoutExclusions(String(text)))));
     let items = everythingBut(String(text), flat) || flat.filter(ing => {
       if (ing.distinct.some(t => inStep.has(t))) return true;
       const spec = ing.specific.some(t => inStep.has(t));
@@ -153,10 +162,9 @@ function cookSteps(steps, ingredients) {
         !fresh.some(o => toks(o).some(t => inStep.has(t) && toks(ing).includes(t))));
     }
     items = items
-      // Same text twice (salt in two sections): keep the copy whose section
-      // the step names, else the first. Sort is stable, so order otherwise holds.
+      // Same ingredient twice (salt in two sections): the copy whose section
+      // the step names goes first. Sort is stable, so order otherwise holds.
       .sort((a, b) => inSection(b, inStep) - inSection(a, inStep))
-      .filter(ing => !seen.has(ing.text) && seen.add(ing.text))
       .filter(ing => !shown.has(ing.i))
       .filter((ing, k, fresh) => {
         if (!fresh.slice(0, k).some(o => sameName(o, ing))) return true;
@@ -173,6 +181,7 @@ function cookSteps(steps, ingredients) {
   for (const [i, n] of waiting) {
     if (shown.has(i)) continue;
     const { text, section } = flat[i];
+    if (out[n].items.some(x => x.text === text)) continue;
     out[n].items.push({ i, text, section });
     out[n].items.sort((a, b) => a.i - b.i);
   }

@@ -90,7 +90,7 @@ fresh clone no longer has a stale copy lying around to mask the ordering bug.
 Cloudflare runs `build`, so leaving it out means a deploy cannot break on that dependency. It has
 already broken one: `npm-run-all2@9` requires Node `^22.22.2 || ^24.15.0 || >=26.0.0`, which
 Cloudflare's Node does not satisfy, and the deploy of f42f0f9 failed while the same build passed
-locally on Node 26. The pin is `npm-run-all2@^7.0.2` (`^18.17.0 || >=20.5.0`) to stay well inside
+locally on Node 26. The pin is `npm-run-all2@^8.0.4` (`^20.5.0 || >=22.0.0`) to stay well inside
 whatever Cloudflare provides.
 
 **`.node-version` pins Cloudflare's Node to 22.22.3 — do not delete it.** Without it Cloudflare

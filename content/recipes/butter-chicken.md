@@ -20,6 +20,7 @@ ingredients:
       - 1 tsp (5 ml) garam masala
       - 1 tsp (5 ml) salt
       - 1/4 tsp (1 ml) saffron threads, crushed (or a pinch of turmeric)
+      - 1 tbsp (15 ml) warm water, for the saffron
   - section: Sauce
     items:
       - 3 tbsp (45 g) cultured unsalted butter
