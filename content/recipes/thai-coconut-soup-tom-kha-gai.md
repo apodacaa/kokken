@@ -27,5 +27,5 @@ ingredients:
 steps:
   - Simmer coconut milk and stock with galangal, lime leaves, and lemongrass 5–7 minutes.
   - Add chicken and mushrooms; cook until chicken is done.
-  - Season with fish sauce and lime; add chilies; garnish with cilantro.
+  - Season with fish sauce and lime juice; add chilies; garnish with cilantro.
 ---

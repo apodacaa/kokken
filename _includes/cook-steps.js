@@ -20,13 +20,13 @@ const SKIP = new Set(`
   quartered trimmed toasted divided packed softened melted cold warm hot
   room temperature finely coarsely roughly thinly thick thin good quality
   kosher virgin optional more taste serving garnish needed such like
-  store bought homemade boneless skinless
+  store bought homemade boneless skinless heavy cultured unsalted salted
 `.split(/\s+/).filter(Boolean));
 
 // Heads that name many different ingredients; never enough on their own.
 const GENERIC = new Set(['oil', 'juice', 'sauce', 'powder', 'leaf', 'leav',
   'seed', 'stock', 'broth', 'vinegar', 'paste', 'zest', 'water', 'flake',
-  'syrup', 'wine', 'cheese', 'pepper', 'sugar']);
+  'syrup', 'wine', 'cheese', 'pepper', 'sugar'].map(stem));
 
 function stem(w) {
   w = w.toLowerCase();
