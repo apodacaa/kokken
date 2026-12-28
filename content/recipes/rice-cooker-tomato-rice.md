@@ -14,18 +14,19 @@ ingredients:
   - section: _main_
     items:
       - 2 1/2 cups (465 g) jasmine rice
-      - 2 cans (14–15 oz / 400–425 g each) diced or crushed tomatoes, with their juice
-      - 1 cup (240 ml) water or broth
+      - 1 can (14–15 oz / 400–425 g) diced or crushed tomatoes, with their juice
+      - 2 1/2 cups (600 ml) chicken broth or water
+      - 2 tbsp (30 g) tomato paste (optional)
       - 2 tbsp (30 ml) oil
       - 1 medium onion, finely diced (optional)
-      - 2 tsp (10 ml) salt, plus more to taste
+      - 2 tsp (10 ml) salt if using water, or 1 tsp (5 ml) if using salted broth
       - 1 1/4 tsp (6 ml) garlic powder
-      - 1/2 tsp (2.5 ml) cumin
+      - 3/4 tsp (4 ml) cumin
       - 3/4 cup (115 g) frozen peas (optional)
 steps:
   - Rinse the rice 3–4 times until mostly clear, then drain very well.
-  - Add the tomatoes and their juice, water or broth, oil, onion, salt, garlic powder, cumin, and peas to the pot with the rice; stir once, then taste the liquid and adjust the salt.
+  - Add the tomatoes and their juice, tomato paste, chicken broth or water, oil, onion, salt, garlic powder, cumin, and peas to the pot with the rice; stir once, then taste the liquid and adjust the salt.
   - Run the white rice cycle (jasmine or soft setting if available).
   - Rest 10 minutes with the lid on, then fluff.
-notes: Serves 4–6. The onion and peas are optional; taste the liquid before cooking and adjust the salt.
+notes: Serves 4 adults and 2 kids. With one can of tomatoes the flavor is lighter; the tomato paste brings it back up. The onion and peas are optional, and the salt depends on how salty the broth is.
 ---
