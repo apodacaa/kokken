@@ -40,6 +40,28 @@ function words(text) {
   return (text.toLowerCase().match(/[a-zà-ÿ]+/g) || []).map(stem);
 }
 
+// "Add everything except pork and lime": what follows is not used in this
+// step, so it is dropped (up to the next punctuation) before matching.
+function withoutExclusions(text) {
+  return text.replace(/\b(?:except(?: for)?|excluding|all but|everything but)\b[^.,;:()]*/gi, ' ');
+}
+
+// "Add everything but orange twist" uses every ingredient except the closest
+// match for each excluded name. Returns the ingredients used, or null when the
+// step isn't worded that way ("discard all but 1/2 cup sauce" is an amount).
+function everythingBut(text, flat) {
+  const m = text.match(/\b(?:everything|all(?: the)?(?: ingredients)?) (?:but|except)(?: for)? (?!\d)([^.,;:()]*)/i);
+  if (!m) return null;
+  const excluded = new Set();
+  for (const part of m[1].split(/\b(?:and|or)\b/i)) {
+    const want = words(part).filter(w => w.length > 2);
+    const score = ing => { const has = words(ing.text); return want.filter(w => has.includes(w)).length; };
+    const best = Math.max(0, ...flat.map(score));
+    if (best) flat.filter(ing => score(ing) === best).forEach(ing => excluded.add(ing));
+  }
+  return excluded.size ? flat.filter(ing => !excluded.has(ing)) : null;
+}
+
 function nameTokens(item) {
   const name = String(item).replace(/\([^)]*\)/g, ' ').split(',')[0];
   const toks = (name.toLowerCase().match(/[a-zà-ÿ]+/g) || [])
@@ -100,10 +122,16 @@ function cookSteps(steps, ingredients) {
   // ("break up the chicken", "pluck out the bay leaves") are about what's
   // already in the pot, and listing it again reads as "add more".
   const shown = new Set();
-  const out = steps.map(text => {
-    const inStep = new Set(words(String(text)));
+  // The same ingredient in two sections (lime wedges for the sauce, lime
+  // wedges to serve) is two uses: the first step takes one copy and the other
+  // waits for a later step. If none names it, it returns to the first step.
+  const sameName = (a, b) => a.section !== b.section &&
+    toks(a).length > 0 && toks(a).slice().sort().join() === toks(b).slice().sort().join();
+  const waiting = new Map();
+  const out = steps.map((text, n) => {
+    const inStep = new Set(words(withoutExclusions(String(text))));
     const seen = new Set();
-    let items = flat.filter(ing => {
+    let items = everythingBut(String(text), flat) || flat.filter(ing => {
       if (ing.distinct.some(t => inStep.has(t))) return true;
       const spec = ing.specific.some(t => inStep.has(t));
       const gen = ing.generic.filter(t => inStep.has(t));
@@ -129,11 +157,25 @@ function cookSteps(steps, ingredients) {
       // the step names, else the first. Sort is stable, so order otherwise holds.
       .sort((a, b) => inSection(b, inStep) - inSection(a, inStep))
       .filter(ing => !seen.has(ing.text) && seen.add(ing.text))
-      .filter(ing => !shown.has(ing.i) && shown.add(ing.i))
+      .filter(ing => !shown.has(ing.i))
+      .filter((ing, k, fresh) => {
+        if (!fresh.slice(0, k).some(o => sameName(o, ing))) return true;
+        if (!waiting.has(ing.i)) waiting.set(ing.i, n);
+        return false;
+      })
+      .filter(ing => shown.add(ing.i))
       .sort((a, b) => a.i - b.i)
       .map(({ i, text, section }) => ({ i, text, section }));
-    return { text, inStep, items };
+    // Section names are looked up in the full text, exclusions included:
+    // "sauce ingredients except pork" still names the "Pork and Sauce" section.
+    return { text, inStep: new Set(words(String(text))), items };
   });
+  for (const [i, n] of waiting) {
+    if (shown.has(i)) continue;
+    const { text, section } = flat[i];
+    out[n].items.push({ i, text, section });
+    out[n].items.sort((a, b) => a.i - b.i);
+  }
 
   // Ingredients no step names fall back to a step that names their section
   // ("Stir the glaze"); if nothing matched anywhere (most cocktails), the
