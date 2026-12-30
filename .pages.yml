@@ -6,7 +6,7 @@ content:
     filename: "{primary}.md"
     view:
       primary: slug
-      fields: [title, slug, tags]
+      fields: [title, slug]
     format: yaml-frontmatter
     fields:
       - name: title
@@ -19,17 +19,8 @@ content:
         type: string
         required: true
         pattern:
-          regex: "^[a-z]+(-[a-z]+)*$"
-          message: "Slug must contain only lowercase letters and hyphens (e.g. 'monster-pork-chops')"
-
-      - name: tags
-        label: "Tags"
-        type: string
-        list:
-          min: 1
-        pattern:
-          regex: "^[a-z]+$"
-          message: "Tags must be a single word with only lowercase letters (e.g. 'smoke', 'pork')"
+          regex: "^[a-z]+(-[a-z0-9]+)*$"
+          message: "Slug must contain only lowercase letters, digits and hyphens (e.g. 'monster-pork-chops')"
 
       - name: layout
         label: Layout
@@ -42,7 +33,20 @@ content:
         type: string
         default: "/recipes/{{ slug }}/"
         hidden: true
-        
+
+      - name: pairings
+        label: Pairings
+        type: object
+        fields:
+          - name: wine
+            label: Wine
+            type: string
+            list: true
+          - name: beer
+            label: Beer
+            type: string
+            list: true
+
       - name: ingredients
         label: Ingredients
         type: object
@@ -51,7 +55,7 @@ content:
           - name: section
             label: Section
             type: string
-            default: "Main"
+            default: "_main_"
             hidden: false
           - name: items
             label: Items
@@ -77,8 +81,8 @@ content:
             type: string
             required: true
             pattern:
-              regex: "^[a-z]+(-[a-z]+)*$"
-              message: "Slug must contain only lowercase letters and hyphens (e.g. 'monster-pork-chops')"
+              regex: "^[a-z]+(-[a-z0-9]+)*$"
+              message: "Slug must contain only lowercase letters, digits and hyphens (e.g. 'monster-pork-chops')"
 
           - name: title
             label: Title
@@ -89,9 +93,9 @@ content:
             label: Type
             type: string
             required: true
-            default: recipes
+            default: recipe
             options:
-              values: [recipes, smoke]
+              values: [recipe, cocktail, grill, smoke]
 
   - name: cocktails
     label: Cocktails
@@ -100,7 +104,7 @@ content:
     filename: "{primary}.md"
     view:
       primary: slug
-      fields: [title, slug, tags]
+      fields: [title, slug]
     format: yaml-frontmatter
     fields:
       - name: title
@@ -113,17 +117,8 @@ content:
         type: string
         required: true
         pattern:
-          regex: "^[a-z]+(-[a-z]+)*$"
-          message: "Slug must contain only lowercase letters and hyphens (e.g. 'negroni')"
-
-      - name: tags
-        label: "Tags"
-        type: string
-        list:
-          min: 1
-        pattern:
-          regex: "^[a-z]+$"
-          message: "Tags must be a single word with only lowercase letters (e.g. 'gin', 'citrus')"
+          regex: "^[a-z]+(-[a-z0-9]+)*$"
+          message: "Slug must contain only lowercase letters, digits and hyphens (e.g. 'negroni')"
 
       - name: layout
         label: Layout
@@ -161,8 +156,8 @@ content:
             type: string
             required: true
             pattern:
-              regex: "^[a-z]+(-[a-z]+)*$"
-              message: "Slug must contain only lowercase letters and hyphens (e.g. 'simple-syrup')"
+              regex: "^[a-z]+(-[a-z0-9]+)*$"
+              message: "Slug must contain only lowercase letters, digits and hyphens (e.g. 'simple-syrup')"
 
           - name: title
             label: Title
@@ -173,6 +168,118 @@ content:
             label: Type
             type: string
             required: true
-            default: cocktails
+            default: cocktail
             options:
-              values: [cocktails, recipes]
+              values: [recipe, cocktail, grill, smoke]
+
+  - name: grill
+    label: Grill Guides
+    type: collection
+    path: content/grill
+    filename: "{primary}.md"
+    view:
+      primary: slug
+      fields: [title, slug]
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z]+(-[a-z0-9]+)*$"
+          message: "Slug must contain only lowercase letters, digits and hyphens (e.g. 'steak-1')"
+
+      - name: layout
+        label: Layout
+        type: string
+        default: "layouts/grill.njk"
+        hidden: true
+
+      - name: permalink
+        label: Permalink
+        type: string
+        default: "/grill/{{ slug }}/"
+        hidden: true
+
+      - name: amount
+        label: Amount
+        type: string
+
+      - name: gas
+        label: Gas Grill
+        type: string
+
+      - name: charcoal
+        label: Charcoal Grill
+        type: string
+
+      - name: done
+        label: Done
+        type: string
+
+  - name: smoke
+    label: Smoke Guides
+    type: collection
+    path: content/smoke
+    filename: "{primary}.md"
+    view:
+      primary: slug
+      fields: [title, slug]
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z]+(-[a-z0-9]+)*$"
+          message: "Slug must contain only lowercase letters, digits and hyphens (e.g. 'pork-ribs-baby-back')"
+
+      - name: layout
+        label: Layout
+        type: string
+        default: "layouts/smoke.njk"
+        hidden: true
+
+      - name: permalink
+        label: Permalink
+        type: string
+        default: "/smoke/{{ slug }}/"
+        hidden: true
+
+      - name: amount
+        label: Amount
+        type: string
+
+      - name: phases
+        label: Phases
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: temperature
+            label: Temperature
+            type: string
+          - name: duration
+            label: Duration
+            type: string
+          - name: doneness
+            label: Doneness
+            type: string
+          - name: wood
+            label: Wood
+            type: string
