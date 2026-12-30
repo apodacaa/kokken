@@ -1,7 +1,7 @@
 Køkken is an Eleventy‑powered cooking notebook for recipes, cocktails, and grilling/smoking guides. Content is plain Markdown with concise front matter, rendered through lightweight Nunjucks layouts. Ingredients support sections, steps are compact and readable, and units are standardized (US first, metric in parentheses). Collections for Recipes, Cocktails, Grill Guides, and Smoke Guides are alphabetically sorted. Content lives in `content/recipes`, `content/cocktails`, `content/grill`, and `content/smoke`; layouts and partials live in `_includes`. It’s designed to be simple to write, quick to navigate, and easy to share—your personal kitchen canon with clear structure and clean presentation.
 
 **Running Locally**
-- Prerequisites: Node.js 18+ and npm.
+- Prerequisites: Node.js 20+ and npm.
 - Install deps: `npm install`
 - Start dev server: `npm run dev`
   - Serves Eleventy at `http://localhost:8080` and watches content/layouts.
@@ -63,7 +63,6 @@ The site is live at **https://kokken.pages.dev**, hosted on **Cloudflare Pages**
   nothing — that is expected, not a sign it is unconfigured.
 - `.pages.yml` is **not** a deploy config. It is [PagesCMS](https://pagescms.org) config, a
   browser-based editor for the Markdown in `content/`. The name is misleading.
-- `.nojekyll` is a leftover from an earlier GitHub Pages attempt and is inert under Cloudflare.
 - **GitHub Pages was disabled on 2026-09-20.** It had been serving the unbuilt repo root at
   `apodacaa.github.io/kokken/`, which returned 404 for every page because the built site was never
   committed. Cloudflare makes it redundant; do not re-enable it.

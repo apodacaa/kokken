@@ -31,6 +31,6 @@ steps:
   - "Sear."
 references:
   - slug: "pork-chops"
-    title: "Pork Chop Smoke Guide"
+    title: "Pork Chops (thick)"
     type: smoke
 ---

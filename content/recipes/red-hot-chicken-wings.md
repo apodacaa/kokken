@@ -31,6 +31,6 @@ steps:
   - "Top with peanuts and remaining cilantro."
 references:
   - slug: "chicken-wings-250-275"
-    title: "Chicken Wings Smoke Guide"
+    title: "Chicken Wings"
     type: smoke
 ---

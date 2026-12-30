@@ -1,6 +1,6 @@
 ---
 title: Corpse Reviver No. 2
-slug: corpse_reviver_no_2
+slug: corpse-reviver-no-2
 layout: layouts/cocktail.njk
 permalink: /cocktails/{{ slug }}/
 ingredients:

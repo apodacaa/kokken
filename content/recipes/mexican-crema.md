@@ -3,6 +3,13 @@ title: Mexican Crema (overnight)
 slug: mexican-crema
 layout: layouts/recipe.njk
 permalink: /recipes/{{ slug }}/
+pairings:
+  wine:
+    - Sauvignon Blanc – bright citrus and herbs cut through the rich crema
+    - Dry Riesling – crisp acidity balances the tangy lime
+  beer:
+    - Mexican Lager – clean and light, made for tacos and rich sauces
+    - Berliner Weisse – bright tartness echoes the cultured cream
 ingredients:
   - section: _main_
     items: 

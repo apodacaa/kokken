@@ -8,7 +8,7 @@ Tailwind. Everything the site shows comes from front matter, not from prose.
 
 | Command | What it does |
 |---|---|
-| `npm install` | Install deps (Node 18+). |
+| `npm install` | Install deps (Node 20+). |
 | `npm run dev` | Eleventy at `localhost:8080` + Tailwind watch, in parallel. |
 | `npm run build` | Clean `_site/` and build Eleventy + minified Tailwind. |
 | `npm run preview` | Build, then serve `_site/` at `localhost:5000`. |
@@ -28,13 +28,12 @@ directory and Node version live in the Cloudflare dashboard. Grepping the repo f
 nothing. Do not conclude from that absence that the site is unconfigured or broken — verify
 against the live URL instead.
 
-Two files invite exactly that wrong conclusion:
+One file invites exactly that wrong conclusion:
 
 - `.pages.yml` is **not** a deploy config. It configures [PagesCMS](https://pagescms.org), a
   browser-based Markdown editor for `content/`. The name collides with Cloudflare Pages and
-  GitHub Pages; it is neither.
-- `.nojekyll` is a leftover from an abandoned GitHub Pages attempt and does nothing under
-  Cloudflare.
+  GitHub Pages; it is neither. (A leftover `.nojekyll` from the abandoned GitHub Pages attempt was
+  removed; nothing from that attempt remains.)
 
 **GitHub Pages was disabled on 2026-09-20** and must not be re-enabled. It had been configured to
 serve the repo root on `master`, so `apodacaa.github.io/kokken/` returned 404 for every page while
@@ -125,7 +124,7 @@ and must match the `permalink`.
 
 ### Recipes (`layouts/recipe.njk`, `/recipes/{{ slug }}/`)
 
-Required in practice — all 61 files have them: `ingredients`, `steps`, `pairings`.
+Required in practice — all 70 files have them: `ingredients`, `steps`, `pairings`.
 
 - `ingredients` — a list of `{ section, items }` objects. Use `section: _main_` for ingredients
   with no sub-heading; the template suppresses that heading specially. Named sections
@@ -134,15 +133,15 @@ Required in practice — all 61 files have them: `ingredients`, `steps`, `pairin
 - `pairings` — `wine` and/or `beer`, each a list of `"Name – why it works"` strings. Rendered
   joined with `; `. Spelled `pairings` (the template also accepts the typo `parings`; don't use it).
 - `steps` — ordered strings, rendered as the method.
-- `notes` — optional, a single string rendered as one paragraph. Not a list. Rare (3 of 61).
+- `notes` — optional, a single string rendered as one paragraph. Not a list. Uncommon (14 of 70).
 - `references` — optional, `{ slug, title, type }` where `type` is `recipe | cocktail | smoke |
-  grill`. `type` picks the URL base, so a wrong `type` silently produces a dead link. Rare (3 of 61).
+  grill`. `type` picks the URL base, so a wrong `type` silently produces a dead link. Rare (8 of 70).
 
 ### Cocktails (`layouts/cocktail.njk`, `/cocktails/{{ slug }}/`)
 
 Same layout partial as recipes. `ingredients` is a **flat list of strings** here, not sections.
 `steps` are short method lines (shake / stir / build / garnish). `notes` and `references` behave as
-above and are rare. No `pairings`.
+above and are rare (1 and 2 of 30). No `pairings`.
 
 ### Smoke guides (`layouts/smoke.njk`, `/smoke/{{ slug }}/`)
 
